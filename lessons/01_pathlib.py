@@ -1,3 +1,9 @@
+"""           
+Portable paths, creating directories and discovering files.
+
+Path objects support / for joining; resolve makes an absolute path. mkdir creates the folder, not the file. Avoid relying on the current working directory.
+
+"""
 import pandas as pd                  
 from pathlib import Path
 
