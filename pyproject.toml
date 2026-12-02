@@ -11,4 +11,5 @@ dependencies = [
     "pathlib>=1.0.1",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
+    "xgboost>=3.2.0",
 ]
