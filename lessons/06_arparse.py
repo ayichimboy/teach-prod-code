@@ -1,33 +1,50 @@
-import pandas as pd          
+import pandas as pd
 from argparse import ArgumentParser
 from pathlib import Path
 
-args = ArgumentParser(description="Transform Data for Model Build --")
 
-current_folder = Path(__file__).resolve().parent()
+CURRENT_FOLDER = Path(__file__).resolve().parent
 
-def transform(file_path: Path)-> pd.DataFrame:
-    """ """
-    if not file_path.exists:
-        raise ValueError("File Doesn't Exists")
+
+def transform(file_path: Path) -> pd.DataFrame:
+    """Load and validate a CSV file."""
+
+    if not file_path.is_file():
+        raise FileNotFoundError(f"File does not exist: {file_path}")
+
     df = pd.read_csv(file_path)
+
     if df.empty:
-        raise ValueError("Loaded Dataframe is Empty")
-    if not isinstance(df, pd.DataFrame):
-        raise ValueError("Loaded Data isn't a Dataframe")
+        raise ValueError("Loaded DataFrame is empty")
+
     return df
-    
+
+
 def parse(argv=None):
-    parse = ArgumentParser(description="Load Data")
-    parse.add_argument(
-        "--data_path",
-        default=current_folder / "temp_data.csv" 
+    """Parse command-line arguments."""
+
+    parser = ArgumentParser(description="Load and transform data")
+
+    parser.add_argument(
+        "--data-path",
+        type=Path,
+        default=CURRENT_FOLDER / "temp_data.csv",
+        help="Path to the input CSV file"
     )
-    args = parse.parse_args(argv)
-    return args
-    
+
+    return parser.parse_args(argv)
+
+
 def main(argv=None):
+    """Execute the data processing pipeline."""
+
     args = parse(argv)
+
     df = transform(args.data_path)
-if __name__=="__main__":
+
+    print(f"Successfully loaded {len(df)} rows")
+    print(df.head())
+
+
+if __name__ == "__main__":
     main()
