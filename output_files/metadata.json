@@ -1,0 +1,10 @@
+{
+  "feature_names": [
+    "bill_length_mm"
+  ],
+  "target_name": "body_mass_g",
+  "feature_units": {
+    "bill_length_mm": "mm"
+  },
+  "target_unit": "g"
+}
